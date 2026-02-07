@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confession</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .glow {
+      position: absolute;
+      top: -10px; left: -10px; right: -10px; bottom: -10px;
+      background: rgba(255,182,193,0.3);
+      border-radius: 20px;
+      filter: blur(20px);
+      z-index: -1;
+    }
+    h1 {
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+    p {
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+    .btns button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .primary {
+      background-color: #e91e63;
+      color: white;
+    }
+    .hidden { display: none; }
+    .footer { margin-top: 20px; font-size: 14px; color: #777; }
+    .hearts {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 4s linear forwards;
+    }
+    @keyframes float {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow"></div>
+    <h1>Hi <span class="name" id="toName">You</span>,</h1>
+    <p id="msg">I’ve been meaning to tell you this for a while now, and instead of overthinking it any longer, I decided to be honest. I like you—more than a friend ever should. You might have already noticed, but I wanted to say it clearly and directly.</p>
+    <p>I hesitated at first because I thought you might already have someone, but I realized that staying silent would only make me regret not trying. So here I am, taking my chance. Whatever your answer is—yes or no—I’m prepared to accept it. I’m not afraid of the outcome; I just didn’t want to hold back something real.</p>
+    <p>We’ve known each other for a long time, and what made me like you isn’t just the obvious things. It’s not only because you’re beautiful, or because of your eyes or your smile—though all of that is true. It’s because of how you make me feel. With you, I feel calm. I feel safe. I don’t feel the need to pretend or be anyone else. When life feels heavy, you somehow show up and make things lighter without even trying.</p>
+    <p>I know these feelings may sound one-sided, and that’s okay. I’m saying this because I value honesty, and because you matter enough to me to be truthful. I like you, and if you’re open to it, I’d genuinely like to court you and see where this could go.</p>
+    <p>All I ask is that you’re completely honest with me in return. Don’t worry about sparing my feelings—I’ve already thought through every possible ending. No matter your answer, I’ll respect it, and I’ll be grateful that I had the courage to tell you how I feel.</p>
+
+    <div class="btns" id="question">
+      <button class="primary" onclick="answer(true)">I feel the same 💖</button>
+      <button onclick="answer(false)">I need time 🤍</button>
+    </div>
+
+    <div class="hidden" id="yes">
+      <p><strong>You just made my day.</strong> Thank you for trusting me with your heart.</p>
+      <p>Let’s take this one step at a time, together. 🌙</p>
+    </div>
+
+    <div class="hidden" id="no">
+      <p>Thank you for being honest. I respect that, truly.</p>
+      <p>Whatever you decide, I’m grateful I got to tell you how I feel.</p>
+    </div>
+
+    <div class="footer">Made with honesty ✨</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const recipientName = "Jess"; // Change to her name
+    const customMessage = ""; // Optional extra line
+
+    document.getElementById('toName').textContent = recipientName;
+    if (customMessage) {
+      const p = document.createElement('p');
+      p.textContent = customMessage;
+      document.querySelector('.card').insertBefore(p, document.getElementById('question'));
+    }
+
+    function answer(yes) {
+      document.getElementById('question').classList.add('hidden');
+      document.getElementById(yes ? 'yes' : 'no').classList.remove('hidden');
+      if (yes) spawnHearts();
+    }
+
+    function spawnHearts() {
+      const wrap = document.getElementById('hearts');
+      for (let i = 0; i < 24; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = '❤';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.bottom = '-10px';
+        h.style.animationDelay = Math.random() * 0.6 + 's';
+        wrap.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
